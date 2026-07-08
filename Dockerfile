@@ -3,7 +3,7 @@ WORKDIR /src
 COPY go.mod go.sum* ./
 RUN go mod download || true
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -o /out/app .
+RUN rm -rf .git && CGO_ENABLED=0 GOOS=linux go build -o /out/app .
 
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=builder /out/app /app
